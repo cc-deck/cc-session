@@ -1,6 +1,7 @@
 # Brainstorm: Conversation Viewer Enhancements
 
-**Status**: Ready for specification
+**Status**: Implemented (spec `specs/006-viewer-enhancements/`, released in v0.5.0)
+**Synced**: 2026-11-15
 **Captured**: 2026-03-08
 
 ## Idea
@@ -144,3 +145,24 @@ Two built-in themes (dark, light) with appropriate colors for each.
 - Should the viewer support collapsible sections for long code blocks?
 - Should we add line numbers to code blocks?
 - How should markdown lists (bullet, numbered) be rendered? Currently they're plain text.
+
+## Outcome
+
+All five enhancements shipped:
+
+1. System blocks (`local-command-caveat`, `local-command-stdout`, etc.) are stripped with their content (`src/session.rs`).
+2. Syntax highlighting via syntect (`src/tui/syntax.rs`). Dark theme switched to `base16-eighties.dark` (`50977a4`). The language label above code blocks was removed (`279683b`).
+3. Tables render with word-wrapped cells and row separators (`a52a09e`).
+4. Role headers and backgrounds per message.
+5. Light/dark detection via termbg with matching themes (`src/theme.rs`).
+
+Added after the spec: heading background tint (`ea4a186`), underlined URLs (`b1c753b`), viewer border with scroll percentage and scrollbar (`42796b1`, `c94c7dc`), and compressed skill expansions back to `/skill:name args` (`42796b1`, `1c82b97`).
+
+### Open questions, resolved by the code
+
+- **Tool use entries**: hidden. Only `text` content blocks are shown, no "Used N tools" summary.
+- **Collapsible long code blocks**: not built.
+- **Line numbers in code blocks**: not built.
+- **Markdown lists**: still rendered as plain text.
+
+The last three remain candidates for a future brainstorm.

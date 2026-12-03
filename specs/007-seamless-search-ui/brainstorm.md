@@ -1,6 +1,7 @@
 # Brainstorm: Seamless Search UI
 
-**Status**: Ready for specification
+**Status**: Implemented without a formal spec (`ad0f7f1`, released in v0.6.0)
+**Synced**: 2026-11-15
 **Captured**: 2026-03-08
 
 ## Idea
@@ -76,3 +77,18 @@ No label badge needed, the directory context is self-evident.
 - Should `Tab` do anything? (e.g., cycle through results, or toggle between metadata/content matches)
 - Should we show a cursor blinking indicator in the status bar filter text?
 - Should Home/End go to first/last item in the list, or should they be typeable?
+
+## Outcome
+
+Shipped in `ad0f7f1` as described (type to filter, arrows only for navigation, `j`/`k`/`q` type into the filter, Esc twice to quit, `project (branch)` in the viewer, stronger `selected_bg`). Later commits changed some details:
+
+- **`/` muscle memory** (`c4f7d6c`, `6bcbb56`): the first `/` on an empty filter is swallowed and only shows the filter indicator. Any later `/` types normally. This reverses "the `/` key is no longer special".
+- **Status bar**: the active filter shows a ` / ` label badge, then the query, the match count, and the spinner. The planned `filter: auth  17/418 matches` format was not used.
+- **Cursor glyph**: the arrow `▸` became `➤` (`8a85b45`).
+- **Conversation search**: gained a block cursor, `n`/`N` match navigation, and the match counter moved into the viewer border title (`d0f6c1f`, `a327640`).
+
+### Open questions, resolved by the code
+
+- **Tab**: does nothing in the list.
+- **Cursor in the list filter**: none. The ` / ` badge marks filter mode instead. (The conversation search does have a block cursor.)
+- **Home/End**: jump to the first and last entry. They do not type.

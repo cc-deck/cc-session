@@ -1,6 +1,7 @@
 # Brainstorm: Unified Incremental Search (Option A)
 
-**Status**: Future enhancement, depends on 004-fast-deep-search
+**Status**: Implemented (spec `specs/005-unified-search/`, released in v0.4.0)
+**Synced**: 2026-11-15
 **Captured**: 2026-03-07
 
 ## Idea
@@ -78,3 +79,10 @@ Without 004:
 - The two-mode UX (filter vs deep search) is more confusing than a single search that "just works"
 - Users shouldn't need to know whether their search term is in metadata or content
 - The spinner/progress indicator from the current deep search mode can be reused as a subtle status bar indicator
+
+## Outcome
+
+- Single debounced search shipped as `005-unified-search`. `Ctrl-G` and the separate deep search modes are gone.
+- Status bar shows the match count plus a spinner and "(searching content...)" while the background scan runs.
+- **Deviation**: the content-match indicator (dimmed dot) was added and later removed in `588217c`. Content-only matches now look the same as metadata matches.
+- Further refined by the seamless search brainstorm (`specs/007-seamless-search-ui/brainstorm.md`), which removed the need to press `/` first.
